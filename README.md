@@ -1,25 +1,20 @@
-# 📊 Andes Capital Real Estate · Análisis Comercial Inmobiliario
-
-![Tableau](https://img.shields.io/badge/Tableau-Public-E97627?logo=tableau&logoColor=white)
-![Python](https://img.shields.io/badge/Python-pandas-3776AB?logo=python&logoColor=white)
-![Periodo](https://img.shields.io/badge/Periodo-2023--2024-4e79a7)
-![License](https://img.shields.io/badge/License-MIT-green)
+#  Andes Capital Real Estate · Análisis Comercial Inmobiliario
 
 Análisis del desempeño comercial de una empresa inmobiliaria con operaciones en **Bogotá** y **Ciudad de México** (2023-2024): cómo crece, de dónde vienen sus ingresos y qué tan recurrentes son sus clientes. El resultado es un dashboard ejecutivo de 3 páginas en Tableau Public, acompañado de un notebook en Python que reproduce y valida las cifras.
 
-### 👉 [Ver el dashboard interactivo en Tableau Public](https://public.tableau.com/app/profile/jefferson.velasco/viz/AndesCapitalRealEstate_17956562865060/OverviewEjecutivo#1)
+###  [Ver el dashboard interactivo en Tableau Public](https://public.tableau.com/app/profile/jefferson.velasco/viz/AndesCapitalRealEstate_17956562865060/OverviewEjecutivo#1)
 
 ![Overview Ejecutivo](images/01_overview_ejecutivo.png)
 
 ---
 
-## 📌 Resumen
+##  Resumen
 
 | Ingreso total | Ventas | Ticket promedio | Comisión total | Crecimiento YoY |
 |:---:|:---:|:---:|:---:|:---:|
 | **$6.012.502.170** | **8.500** | **$707.353** | **$200.627.166** | **+11,1%** |
 
-## 🎯 Preguntas de negocio
+## Preguntas de negocio
 
 **Desempeño general**
 - ¿Cuál es el ingreso total, la cantidad de propiedades vendidas, el precio promedio y la comisión total?
@@ -36,7 +31,7 @@ Análisis del desempeño comercial de una empresa inmobiliaria con operaciones e
 - ¿Los clientes vuelven a comprar después de su primera compra?
 - ¿Qué cohortes generan más compras e ingresos con el tiempo?
 
-## 📂 Datos
+## Datos
 
 Tres tablas en `data/` (3.500 clientes, 8.000 propiedades, 8.500 ventas entre el 01/01/2023 y el 31/12/2024):
 
@@ -48,7 +43,7 @@ Tres tablas en `data/` (3.500 clientes, 8.000 propiedades, 8.500 ventas entre el
 
 **Calidad de datos:** sin nulos, sin duplicados en claves primarias y con integridad referencial completa (toda venta tiene un cliente y una propiedad existentes). No fue necesario eliminar ni imputar registros.
 
-## 🧩 Modelo de datos
+##  Modelo de datos
 
 Esquema estrella con `hecho_ventas_propiedades` como tabla de hechos:
 
@@ -56,7 +51,7 @@ Esquema estrella con `hecho_ventas_propiedades` como tabla de hechos:
 - `dim_propiedades` → relación por `id_propiedad` (1:*)
 - Las fechas se analizan con `fecha_venta` mediante las jerarquías de fecha de Tableau.
 
-## 🧮 Medidas y campos calculados
+##  Medidas y campos calculados
 
 | Medida | Cálculo (Tableau) |
 |---|---|
@@ -69,7 +64,7 @@ Esquema estrella con `hecho_ventas_propiedades` como tabla de hechos:
 
 **Crecimiento YoY:** ingresos 2024 vs 2023 (+11,1%). **Cohortes:** filas = mes de primera compra, columnas = mes de cada venta.
 
-## 🖥️ Dashboard
+## Dashboard
 
 ### 1. Overview Ejecutivo
 KPIs principales, tendencia mensual de ingresos, ingresos por ciudad y crecimiento anual.
@@ -86,7 +81,7 @@ Matriz de mes de cohorte contra mes de venta (cantidad de ventas).
 
 ![Análisis de Cohortes](images/03_analisis_cohortes.png)
 
-## 🔎 Hallazgos clave
+##  Hallazgos clave
 
 - **Crecimiento:** los ingresos pasaron de $2.847,70M en 2023 a $3.164,80M en 2024 (**+11,1%**), con picos en marzo-abril y septiembre-noviembre.
 - **Tipo de propiedad:** **Casa** lidera en ingresos ($2.241M; ticket de $964.086). **Comercial** es segunda ($1.925M) con el ticket más alto ($1.797.098). **Departamento** domina en volumen (5.105 ventas) pero con el ticket más bajo ($361.856).
@@ -96,19 +91,19 @@ Matriz de mes de cohorte contra mes de venta (cantidad de ventas).
 - **Recurrencia:** el **77,1%** de los clientes (2.421 de 3.139) compró más de una vez, y el **61,2%** de las ventas ocurre después del mes de primera compra del cliente.
 - **Cohortes:** las de **2023-03** y **2023-04** son las más grandes (373 y 365 ventas en su mes inicial) y las que más compras acumulan después.
 
-## 💡 Recomendaciones
+##  Recomendaciones
 
 1. **Priorizar Casa y Comercial**, que sostienen los mayores ingresos, sin descuidar el volumen de Departamento.
 2. **Fortalecer los incentivos al canal Corredor** y mejorar la conversión del canal Directo para reducir la dependencia de intermediarios.
 3. **Crear un programa de seguimiento postventa** para compradores de primera vez y para las cohortes de 2024 durante los 3 meses posteriores a la compra, dado el alto nivel de recompra.
 
-## ⚠️ Limitaciones
+## Limitaciones
 
 - Las cohortes de 2023 tienen más meses observados que las de 2024, por lo que su recurrencia acumulada no es directamente comparable.
 - `segmento_comprador` es un atributo fijo del cliente: un cliente "Primera vez" puede registrar varias compras, así que describe su perfil de entrada y no el orden de la compra.
 - La diagonal de la matriz de cohortes cuenta **ventas** del mes de cohorte (puede incluir varias compras del mismo cliente), no clientes únicos.
 
-## 🗂️ Estructura del repositorio
+## Estructura del repositorio
 
 ```
 andes-capital-real-estate-tableau/
@@ -128,7 +123,7 @@ andes-capital-real-estate-tableau/
 └── requirements.txt
 ```
 
-## ▶️ Cómo reproducirlo
+## Cómo reproducirlo
 
 ```bash
 git clone https://github.com/velascojeff040-lab/andes-capital-real-estate-tableau.git
@@ -137,7 +132,7 @@ pip install -r requirements.txt
 jupyter notebook notebooks/analisis_comercial_inmobiliario.ipynb
 ```
 
-## 👤 Autor
+## Autor
 
 **Jefferson Velasco** · [Perfil en Tableau Public](https://public.tableau.com/app/profile/jefferson.velasco)
 
